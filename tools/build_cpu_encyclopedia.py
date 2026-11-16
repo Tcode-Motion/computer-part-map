@@ -17,7 +17,7 @@ cpu_pages = {
         "cpu-registers.html", "cpu-bus.html"
     ],
     "CPU Manufacturing": [
-        "cpu-fabrication.html", "cpu-transistor.html", "cpu-nanometer.html", 
+        "cpu-fabrication.html", "transistors.html", "cpu-nanometer.html", 
         "cpu-chip-design.html", "cpu-silicon.html"
     ],
     "CPU Architecture Families": [
