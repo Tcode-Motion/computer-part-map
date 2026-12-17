@@ -131,9 +131,9 @@ Located in `/tools` and `/scripts`:
 
 | 🐍 Script | ⚙️ Purpose |
 |:---|:---|
-| `cpmap_ingest.py` | Idempotent asset downloader — pulls from NASA & YouTube |
-| `build_search_index.py` | Rebuilds the Lunr.js index across all 70+ pages |
-| `generate_detail_pages.py` | Uses Jinja2 templates to create sub-pages from JSON datasets |
+| `tools/cpmap_ingest.py` | Idempotent asset downloader — pulls from NASA & YouTube |
+| `scripts/build_search_index.py` | Rebuilds the Lunr.js index across all 70+ pages |
+| `scripts/generate_detail_pages.py` | Uses Jinja2 templates to create sub-pages from JSON datasets |
 
 ---
 
@@ -148,6 +148,8 @@ Located in `/tools` and `/scripts`:
 
 ### 💻 Local Development
 
+The site is plain HTML, CSS, and JavaScript, so no package install is needed just to view it locally.
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Tcode-Motion/computer-part-map.git
@@ -155,30 +157,37 @@ git clone https://github.com/Tcode-Motion/computer-part-map.git
 # 2. Navigate into the project
 cd computer-part-map
 
-# 3. Install Python automation tools
-pip install -r tools/requirements.txt
-
-# 4. Run local server
+# 3. Run a local server
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in your browser 🎉
+Open http://localhost:8000 in your browser.
+
+Optional, only if you want to run the Python automation tools:
+
+```bash
+pip install -r tools/requirements.txt
+```
+
+Run the automation scripts from the repository root, because they read the data folder by relative path.
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 computer-part-map/
-├── index.html              # Homepage with animated stats
-├── tools/
-│   ├── cpmap_ingest.py     # NASA/Wikimedia auto-downloader
-│   ├── build_search_index.py
-│   └── requirements.txt
-├── scripts/
-│   └── generate_detail_pages.py  # Jinja2 page generator
-├── assets/                 # Auto-fetched media gallery
-└── README.md
+|-- index.html              # Homepage
+|-- pages/                  # Topic and detail pages
+|-- css/                    # Stylesheets
+|-- js/                     # Site JavaScript and search
+|-- data/                   # JSON datasets used by the automation scripts
+|-- assets/                 # Media gallery assets
+|-- images/                 # Site images
+|-- docs/                   # Project documentation
+|-- tools/                  # Python automation tools and requirements.txt
+|-- scripts/                # Search index and page generation scripts
+`-- README.md
 ```
 
 ---
